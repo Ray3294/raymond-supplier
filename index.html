@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Raymond Supplier - Cereal Order</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f9;
+      padding: 20px;
+    }
+    .container {
+      max-width: 500px;
+      margin: auto;
+      background: #fff;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 0 12px rgba(0,0,0,0.1);
+    }
+    h2 {
+      text-align: center;
+      color: #333;
+    }
+    label {
+      font-weight: bold;
+      display: block;
+      margin-top: 10px;
+    }
+    input, select, button {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+    button {
+      background: #28a745;
+      color: white;
+      cursor: pointer;
+      font-size: 16px;
+      margin-top: 15px;
+    }
+    button:hover {
+      background: #218838;
+    }
+    .total {
+      font-size: 18px;
+      font-weight: bold;
+      margin-top: 15px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Raymond Supplier - Order Form</h2>
+    <form id="orderForm">
+      <label for="name">Your Name:</label>
+      <input type="text" id="name" required>
+
+      <label for="phone">Your Phone Number:</label>
+      <input type="text" id="phone" required>
+
+      <label for="cereal">Select Cereal:</label>
+      <select id="cereal" required>
+        <option value="" disabled selected>-- Select Cereal --</option>
+        <option value="Maize" data-price="50">Maize - $50/kg</option>
+        <option value="Rice" data-price="70">Rice - $70/kg</option>
+        <option value="Wheat" data-price="60">Wheat - $60/kg</option>
+      </select>
+
+      <label for="quantity">Quantity (kg):</label>
+      <input type="number" id="quantity" min="1" required>
+
+      <div class="total" id="totalCost">Total: $0</div>
+
+      <button type="submit">Confirm Order</button>
+    </form>
+  </div>
+
+  <script>
+    const cerealSelect = document.getElementById("cereal");
+    const quantityInput = document.getElementById("quantity");
+    const totalDiv = document.getElementById("totalCost");
+    const orderForm = document.getElementById("orderForm");
+
+    // Calculate total cost dynamically
+    function calculateTotal() {
+      const cerealOption = cerealSelect.options[cerealSelect.selectedIndex];
+      const price = cerealOption ? cerealOption.getAttribute("data-price") : 0;
+      const qty = quantityInput.value || 0;
+      const total = price * qty;
+      totalDiv.textContent = "Total: $" + total;
+      return total;
+    }
+
+    cerealSelect.addEventListener("change", calculateTotal);
+    quantityInput.addEventListener("input", calculateTotal);
+
+    // Handle order submission
+    orderForm.addEventListener("submit", function(e) {
+      e.preventDefault();
+      const name = document.getElementById("name").value;
+      const phone = document.getElementById("phone").value;
+      const cereal = cerealSelect.value;
+      const qty = quantityInput.value;
+      const total = calculateTotal();
+
+      // Raymond's WhatsApp number (international format, no +)
+      const sellerNumber = "255755934946";
+
+      // WhatsApp message
+      const message =
+        `🛒 New Order from ${name}%0A` +
+        `📞 Phone: ${phone}%0A` +
+        `🌾 Cereal: ${cereal}%0A` +
+        `⚖️ Quantity: ${qty} kg%0A` +
+        `💰 Total: $${total}%0A` +
+        `-----------------%0A` +
+        `✅ Order placed with Raymond Supplier`;
+
+      // Open WhatsApp chat with Raymond
+      const whatsappUrl = `https://wa.me/${sellerNumber}?text=${message}`;
+      window.open(whatsappUrl, "_blank");
+    });
+  </script>
+</body>
+</html>
